@@ -357,12 +357,35 @@ Próximas versões
  Recuperação de senha
  Filtros por período e tipo de treino
  Gráficos de evolução
- Comparação entre treinos
- Paginação
- Testes unitários e de integração adicionais
+Comparação entre treinos
+Paginação
+Testes unitários e de integração adicionais
  Monitoramento da aplicação
  Rotina automatizada de backup
- Integração com plataformas de corrida
+Integração com plataformas de corrida
+
+## Contratos analíticos do dashboard
+
+Os endpoints analíticos usam a data atual do relógio da aplicação e o fuso
+horário configurado na JVM.
+
+- `GET /metrics/progress?period=7|30|90|all`: resumo ponderado do período.
+- `GET /metrics/timeline?period=7|30|90|all&groupBy=day|week|month`:
+  série temporal com intervalos vazios preenchidos.
+- `GET /metrics/records`: maior distância, melhor pace, maior duração, maior
+  elevação, maior cadência e maior efeito de treino.
+
+Para `period=all`, o início é a data do treino mais antigo até a data atual.
+Quando não há treinos, `startDate` é `null` e a timeline retorna `points: []`.
+Treinos com data futura não fazem parte dos contratos analíticos.
+
+Semanas começam na segunda-feira. O primeiro e o último intervalo são
+limitados pelas datas do período. Pontos sem treino retornam totais zerados e
+médias `null`.
+
+O pace agregado é sempre ponderado (`duração total / distância total`). Em
+empates de recordes, vence o treino mais recente; se as datas forem iguais,
+vence o maior identificador.
 Aprendizados
 
 O desenvolvimento do Running Insights permitiu aplicar conhecimentos de:
